@@ -1,0 +1,228 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# FHIR Resource Field Configuration
+#
+# Controls which fields from FHIR responses are forwarded to the AI agent.
+# This limits context size and prevents over-sharing sensitive data.
+#
+# Per resource:
+#   mode: "include"  → only the listed fields are passed to the agent
+#   mode: "exclude"  → all fields EXCEPT the listed ones are passed
+#
+# Resources NOT listed here have all fields passed through (default: include all).
+# ──────────────────────────────────────────────────────────────────────────────
+
+resources:
+
+  Patient:
+    mode: include
+    fields:
+      - id
+      - name
+      - birthDate
+      - gender
+      - active
+      - maritalStatus
+      - communication
+    # Excluded by default: telecom, address, photo, contact (too much PII)
+
+  Observation:
+    mode: include
+    fields:
+      - id
+      - status
+      - category
+      - code
+      - subject
+      - effectiveDateTime
+      - effectivePeriod
+      - valueQuantity
+      - valueString
+      - valueCodeableConcept
+      - valueInteger
+      - valueBoolean
+      - interpretation
+      - note
+      - component
+
+  Condition:
+    mode: include
+    fields:
+      - id
+      - clinicalStatus
+      - verificationStatus
+      - category
+      - severity
+      - code
+      - subject
+      - onsetDateTime
+      - onsetAge
+      - abatementDateTime
+      - abatementAge
+      - recordedDate
+      - note
+
+  MedicationRequest:
+    mode: include
+    fields:
+      - id
+      - status
+      - intent
+      - medicationCodeableConcept
+      - medicationReference
+      - subject
+      - authoredOn
+      - requester
+      - dosageInstruction
+      - dispenseRequest
+      - note
+
+  MedicationStatement:
+    mode: include
+    fields:
+      - id
+      - status
+      - medicationCodeableConcept
+      - medicationReference
+      - subject
+      - effectiveDateTime
+      - effectivePeriod
+      - dosage
+      - note
+
+  AllergyIntolerance:
+    mode: include
+    fields:
+      - id
+      - clinicalStatus
+      - verificationStatus
+      - type
+      - category
+      - criticality
+      - code
+      - patient
+      - onsetDateTime
+      - recordedDate
+      - reaction
+
+  Encounter:
+    mode: include
+    fields:
+      - id
+      - status
+      - class
+      - type
+      - serviceType
+      - subject
+      - participant
+      - period
+      - reasonCode
+      - diagnosis
+      - hospitalization
+      - location
+
+  Procedure:
+    mode: include
+    fields:
+      - id
+      - status
+      - code
+      - subject
+      - performedDateTime
+      - performedPeriod
+      - performer
+      - reasonCode
+      - note
+      - outcome
+
+  DiagnosticReport:
+    mode: include
+    fields:
+      - id
+      - status
+      - category
+      - code
+      - subject
+      - effectiveDateTime
+      - issued
+      - performer
+      - result
+      - conclusion
+      - conclusionCode
+
+  Immunization:
+    mode: include
+    fields:
+      - id
+      - status
+      - vaccineCode
+      - patient
+      - occurrenceDateTime
+      - primarySource
+      - manufacturer
+      - lotNumber
+      - site
+      - route
+      - doseQuantity
+      - note
+
+  Practitioner:
+    mode: include
+    fields:
+      - id
+      - active
+      - name
+      - qualification
+      - communication
+    # Excluded: telecom, address (contact details not needed by agent)
+
+  PractitionerRole:
+    mode: include
+    fields:
+      - id
+      - active
+      - practitioner
+      - organization
+      - code
+      - specialty
+      - location
+      - availableTime
+
+  Organization:
+    mode: include
+    fields:
+      - id
+      - active
+      - type
+      - name
+      - alias
+      - partOf
+    # Excluded: telecom, address, contact
+
+  CarePlan:
+    mode: include
+    fields:
+      - id
+      - status
+      - intent
+      - title
+      - description
+      - subject
+      - period
+      - careTeam
+      - goal
+      - activity
+      - note
+
+  Goal:
+    mode: include
+    fields:
+      - id
+      - lifecycleStatus
+      - achievementStatus
+      - description
+      - subject
+      - startDate
+      - target
+      - note
+
+  # Resources not listed → ALL fields are passed through
